@@ -1,4 +1,4 @@
-# EROAD SDK
+# EROAD REST API
 
 Typed, ESM-first JavaScript/TypeScript client for the [EROAD REST API](https://help.eroad.com/us/us-apideveloperresources/us-eroadapi/us-eroadapioverview/). The SDK is generated straight from the public Swagger definitions and supports both the New Zealand (APAC) and USA (North America) platforms.
 
