@@ -1,0 +1,54 @@
+{
+  "name": "eroad-sdk",
+  "version": "0.1.0",
+  "description": "Typed, ESM-first JavaScript/TypeScript client for the EROAD REST API with regional endpoint selection.",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup --config tsup.config.ts",
+    "generate:na": "openapi --input openapi/eroad-na.json --output src/generated/na --client fetch --useUnionTypes --useOptions",
+    "generate:nz": "openapi --input openapi/eroad-apac.json --output src/generated/nz --client fetch --useUnionTypes --useOptions",
+    "patch:generated": "node scripts/post-generate.js",
+    "generate": "npm run generate:nz && npm run generate:na && npm run patch:generated",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "eroad",
+    "sdk",
+    "api",
+    "typescript",
+    "esm"
+  ],
+  "author": "Vadim Goncharov <https://github.com/owldesign>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/owldesign/eroad-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/owldesign/eroad-sdk/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "openapi-typescript-codegen": "^0.25.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.4.5"
+  }
+}

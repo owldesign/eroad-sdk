@@ -1,0 +1,23 @@
+/* generated using openapi-typescript-codegen -- do no edit */
+/* istanbul ignore file */
+/* tslint:disable */
+/* eslint-disable */
+
+import type { Fleet } from './Fleet';
+
+export type FleetResponse = {
+    /**
+     * The number of results retrieved.
+     */
+    count: number;
+    /**
+     * The index of the first entry to retrieve.
+     */
+    offset: number;
+    /**
+     * The total number of fleets retrieved by the query.
+     */
+    total: number;
+    fleets?: Array<Fleet>;
+};
+
